@@ -1,0 +1,10 @@
+# Session 2 Reflection
+
+## Q1. How do Issues and pull requests together support change control?
+Issues act as formal change proposals that establish the context, scope, and acceptance criteria before any development work begins. Pull requests provide an isolated review environment where the proposed implementation is evaluated, discussed, and verified against those defined criteria. Together, linking issues to pull requests automates status tracking and establishes bidirectional traceability from requirement to committed code. This ensures that no change enters production unvetted or without documented justification.
+
+## Q2. Why did the conflict in Part 4 happen, and how could a team reduce such conflicts?
+The merge conflict in Part 4 occurred because two distinct branches modified the exact same line of code concurrently starting from the same base commit. When merging the second branch into the main line, Git could not deterministically decide whether staging or production was the intended deployment target. Development teams can mitigate these conflicts through frequent rebasing or pulling from the main integration branch to catch divergent changes early. Furthermore, decomposing large tasks into smaller, modular components reduces the likelihood of multiple developers touching identical files simultaneously.
+
+## Q3. What would be lost if people merged straight into main without a pull request?
+Pushing directly into the main branch eliminates the critical peer-review safety barrier, allowing unvetted syntax bugs, design regressions, or security leaks to bypass quality gates. Traceability between user requirements and specific code changes is largely lost without the structured documentation that pull request threads and issue linkages enforce. Additionally, direct merges disrupt continuous integration validation workflows and strip away collaborative discussion records. This severely impairs rollback efficiency and root-cause analysis during post-incident investigations.
