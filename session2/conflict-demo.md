@@ -1,1 +1,1 @@
-Deployment: TBD
+Deployment target: staging
